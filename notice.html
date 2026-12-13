@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공지사항 | 다시책방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+<style>
+.pg-hero{margin:36px 0 8px;padding:40px 44px;border:2px solid var(--ink);border-radius:20px;background:var(--green);color:#fff;box-shadow:8px 8px 0 var(--ink)}
+.pg-hero h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.2;margin-bottom:10px}
+.pg-hero p{opacity:.92;max-width:640px}
+.pg-sec{margin-top:44px}
+.pg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.pg-tabs button,.pg-tabs a{border:2px solid var(--ink);background:var(--white);border-radius:30px;padding:8px 18px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.pg-tabs .on{background:var(--ink);color:#fff}
+.pg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 18px;color:var(--brown);font-size:14.5px}
+.pg-bar select{border:2px solid var(--ink);border-radius:10px;padding:7px 10px;font:inherit;background:var(--white)}
+</style>
+</head>
+<body>
+
+<div class="topbar">📦 운영자가 직접 검수한 상품만 판매합니다 · <b>3만원 이상 무료배송</b> · 신규 가입 시 1,000원 쿠폰</div>
+
+<!-- 헤더 / 네비게이션 -->
+<header>
+  <div class="wrap head-row">
+    <a href="index.html" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
+    <nav class="main">
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="cs.html">고객센터</a>
+      <a href="guestbook.html">방명록</a>
+      <a href="mypage.html">마이페이지</a>
+    </nav>
+    <form class="search" onsubmit="event.preventDefault();alert('검색: '+this.q.value)">
+      <input name="q" placeholder="책·문구 검색">
+      <button>🔍</button>
+    </form>
+    <div class="user-nav">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="join.html" class="btn-join">회원가입</a>
+      <a href="cart.html" class="cart" aria-label="장바구니" style="border:0">🛒<i id="cartN">0</i></a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="pg-hero"><h2>공지사항</h2><p>다시책방의 새 소식과 안내를 확인하세요. (수업용 데모 공지)</p></div>
+  <div class="pg-sec" id="noticeBox"></div>
+</main>
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
+      <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
+    </div>
+    <div class="biz">
+      상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
+      주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
+      © 2026 DASI CHAEKBANG. All rights reserved.
+    </div>
+  </div>
+</footer>
+<button class="top-btn" onclick="scrollTo({top:0})" aria-label="맨 위로">↑</button>
+<script src="site.js"></script>
+<script>
+(function () {
+  var N = [
+    { id: 1, title: '11월 신규 입고 도서 안내', date: '2026.11.14', isNew: true,
+      body: '11월에는 소설·에세이 위주로 신규 도서 120권이 입고되었습니다.\n상태 등급은 모두 검수를 마쳤고, 사진과 함께 상품 페이지에서 확인하실 수 있어요.\n입고 도서는 [도서] 메뉴에서 신상품순으로 볼 수 있습니다.' },
+    { id: 2, title: '배송 일정 안내 (연말 택배 지연)', date: '2026.11.10', isNew: false,
+      body: '연말 물량 증가로 택배 배송이 평소보다 1~2일 늦어질 수 있습니다.\n3만 원 이상 주문은 무료배송이며, 출고는 영업일 기준 2~3일 안에 진행됩니다.\n급하게 필요한 상품은 고객센터로 미리 문의해 주세요.' },
+    { id: 3, title: '상태 등급 기준이 새롭게 정리되었습니다', date: '2026.11.03', isNew: false,
+      body: 'S: 미사용에 가까운 새것 수준\nA: 필기·접힘 없이 깨끗한 상태\nB: 약간의 사용감이 있으나 읽기에 문제 없는 상태\n기준이 더 분명해져서 상품 사진과 함께 등급을 확인하기 쉬워졌어요.' },
+    { id: 4, title: '포토 리뷰 작성 시 적립금 지급 이벤트', date: '2026.10.28', isNew: false,
+      body: '상품을 받은 뒤 사진과 함께 리뷰를 남기면 적립금을 드리는 이벤트예요.\n리뷰는 [리뷰] 메뉴에서 다른 분들의 후기와 함께 볼 수 있습니다.\n(수업용 데모 이벤트입니다.)' },
+    { id: 5, title: '회원 약관 일부 개정 안내', date: '2026.10.20', isNew: false,
+      body: '배송비와 반품 안내 문구가 이해하기 쉽게 정리되었습니다.\n자세한 내용은 페이지 아래 [이용약관]을 눌러 확인해 주세요.' }
+  ];
+  var box = document.getElementById('noticeBox'), esc = DASI.esc;
+  var id = +(new URLSearchParams(location.search).get('id')) || 0;
+  var cur = N.filter(function (n) { return n.id === id; })[0];
+
+  function list() {
+    document.title = '공지사항 | 다시책방';
+    box.innerHTML = '<div class="box notice"><ul>' + N.map(function (n) {
+      return '<li><div>' + (n.isNew ? '<span class="new">NEW</span>' : '') + '<a href="notice.html?id=' + n.id + '">' + esc(n.title) + '</a></div><span>' + n.date + '</span></li>';
+    }).join('') + '</ul></div>';
+  }
+  function detail(n) {
+    document.title = n.title + ' | 다시책방';
+    var i = N.indexOf(n), prev = N[i + 1], next = N[i - 1];
+    box.innerHTML = '<div class="box"><h3 style="font-family:var(--serif);font-size:26px;margin-bottom:6px">' + esc(n.title) + '</h3>' +
+      '<div style="color:var(--brown);font-size:14px;padding-bottom:14px;border-bottom:2px dashed var(--line)">' + n.date + ' · 다시책방 운영자</div>' +
+      '<div style="padding:22px 0;line-height:1.9;white-space:pre-line">' + esc(n.body) + '</div>' +
+      '<div style="border-top:2px dashed var(--line);padding-top:14px;font-size:14.5px;display:flex;flex-direction:column;gap:6px">' +
+      (next ? '<div>▲ 다음글 <a href="notice.html?id=' + next.id + '" style="text-decoration:underline">' + esc(next.title) + '</a></div>' : '') +
+      (prev ? '<div>▼ 이전글 <a href="notice.html?id=' + prev.id + '" style="text-decoration:underline">' + esc(prev.title) + '</a></div>' : '') +
+      '</div><div style="margin-top:20px"><a href="notice.html" class="btn btn-ghost">목록으로</a></div></div>';
+  }
+  if (cur) detail(cur); else list();
+})();
+</script>
+<script src="extras.js"></script>
+</body>
+</html>

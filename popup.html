@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>다시책방 공지</title>
+<link rel="stylesheet" href="site.css">
+<style>
+body{padding:18px;background:var(--paper)}
+.pop{border:2px solid var(--ink);border-radius:16px;background:var(--white);padding:22px;box-shadow:6px 6px 0 var(--ink)}
+.pop h1{font-family:var(--serif);font-size:22px;margin-bottom:8px}
+.pop p{font-size:14.5px;color:var(--brown);margin-bottom:10px}
+.pop .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="pop">
+  <h1>📢 연말 이벤트 안내</h1>
+  <p>12월 한 달간 신규 입고 도서 10% 할인 이벤트를 진행해요. (수업용 데모 안내)</p>
+  <p id="cnt">8초 뒤 창이 자동으로 닫혀요.</p>
+  <div class="row">
+    <button type="button" class="btn btn-ghost" id="closeBtn">닫기</button>
+    <button type="button" class="btn btn-green" id="goBtn">메인에서 보기</button>
+  </div>
+</div>
+<script>
+(function () {
+  var left = 8, cnt = document.getElementById('cnt');
+  var t = setInterval(function () {
+    left--; cnt.textContent = left + '초 뒤 창이 자동으로 닫혀요.';
+    if (left <= 0) { clearInterval(t); window.close(); }
+  }, 1000);
+  document.getElementById('closeBtn').addEventListener('click', function () { window.close(); });
+  document.getElementById('goBtn').addEventListener('click', function () {
+    if (window.opener && !window.opener.closed) { window.opener.location.href = 'index.html#shop'; window.opener.focus(); }
+    window.close();
+  });
+})();
+</script>
+</body>
+</html>

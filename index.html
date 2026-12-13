@@ -208,10 +208,10 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
   <div class="wrap head-row">
     <a href="#top" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
     <nav class="main">
-      <a href="#intro">소개</a>
-      <a href="#shop">샵</a>
-      <a href="#review">리뷰</a>
-      <a href="#cs">고객센터</a>
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="cs.html">고객센터</a>
       <a href="guestbook.html">방명록</a>
       <a href="mypage.html">마이페이지</a>
     </nav>
@@ -237,7 +237,7 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
           <span class="tag">BRAND STORY</span>
           <h2>다시 읽고,<br>다시 쓰다.</h2>
           <p>쌓여 있던 책과 문구에 두 번째 쓸모를. 새 책보다 합리적인 가격으로, 직접 검수한 좋은 상태 그대로 만나보세요.</p>
-          <a href="#shop" class="cta">지금 둘러보기 →</a>
+          <a href="shop.html?cat=book" class="cta">지금 둘러보기 →</a>
         </div>
         <div class="stack">
           <div class="bk bk1">밤의<br>도서관<span>소설 · A등급</span></div>
@@ -251,7 +251,7 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
           <span class="tag">VINTAGE PICK</span>
           <h2>절판의 설렘,<br>빈티지 컬렉션</h2>
           <p>더 이상 구할 수 없는 절판 도서와 손때 묻은 빈티지 문구. 이번 주 새로 입고된 보물들을 확인하세요.</p>
-          <a href="#shop" class="cta">빈티지 보러가기 →</a>
+          <a href="shop.html?cat=vintage" class="cta">빈티지 보러가기 →</a>
         </div>
         <div class="stack">
           <div class="bk bk1" style="background:#6b4a2f">낡은<br>일기장<span>빈티지 · B등급</span></div>
@@ -265,7 +265,7 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
           <span class="tag">STUDENT SPECIAL</span>
           <h2>새 학기 전공서,<br>반값에 시작하세요</h2>
           <p>대학생·사회초년생을 위한 학습서 특가. 상태 등급과 사진을 꼼꼼하게 확인하고 구매할 수 있어요.</p>
-          <a href="#shop" class="cta">학습서 보기 →</a>
+          <a href="shop.html?cat=study" class="cta">학습서 보기 →</a>
         </div>
         <div class="stack">
           <div class="bk bk1" style="background:#b5432c">기초<br>통계학<span>학습 · B등급</span></div>
@@ -282,11 +282,11 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
 
   <!-- 카테고리 바로가기 -->
   <section id="shop">
-    <div class="sec-head"><h3>카테고리 <em>바로가기</em></h3><a href="#">샵 전체보기 →</a></div>
+    <div class="sec-head"><h3>카테고리 <em>바로가기</em></h3><a href="shop.html">샵 전체보기 →</a></div>
     <div class="cats">
-      <a href="#" class="cat"><div class="ic">📚</div><h4>도서</h4><p>다시 펼쳐도 좋은 책들</p><ul><li>소설</li><li>에세이</li><li>인문</li><li>학습</li></ul></a>
-      <a href="#" class="cat"><div class="ic">✏️</div><h4>문구</h4><p>다시 쓰는 즐거움</p><ul><li>노트</li><li>필기구</li><li>스티커</li></ul></a>
-      <a href="#" class="cat"><div class="ic">🕰️</div><h4>빈티지 · 절판</h4><p>지금은 구할 수 없는 것들</p><ul><li>절판 도서</li><li>빈티지 문구</li></ul></a>
+      <a href="shop.html?cat=book" class="cat"><div class="ic">📚</div><h4>도서</h4><p>다시 펼쳐도 좋은 책들</p><ul><li>소설</li><li>에세이</li><li>인문</li><li>학습</li></ul></a>
+      <a href="shop.html?cat=stationery" class="cat"><div class="ic">✏️</div><h4>문구</h4><p>다시 쓰는 즐거움</p><ul><li>노트</li><li>필기구</li><li>스티커</li></ul></a>
+      <a href="shop.html?cat=vintage" class="cat"><div class="ic">🕰️</div><h4>빈티지 · 절판</h4><p>지금은 구할 수 없는 것들</p><ul><li>절판 도서</li><li>빈티지 문구</li></ul></a>
     </div>
   </section>
 
@@ -304,21 +304,21 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
 
   <!-- 신상품 -->
   <section>
-    <div class="sec-head"><h3>이번 주 <em>신상품</em></h3><a href="#">더보기 →</a></div>
+    <div class="sec-head"><h3>이번 주 <em>신상품</em></h3><a href="shop.html?sort=new">더보기 →</a></div>
     <div class="grid4" id="newGrid"></div>
   </section>
 
   <!-- 베스트 -->
   <section>
     <div class="best">
-      <div class="sec-head"><h3>다시책방 <em>BEST</em></h3><a href="#">더보기 →</a></div>
+      <div class="sec-head"><h3>다시책방 <em>BEST</em></h3><a href="shop.html?sort=best">더보기 →</a></div>
       <div class="grid4" id="bestGrid"></div>
     </div>
   </section>
 
   <!-- 포토 리뷰 -->
   <section id="review">
-    <div class="sec-head"><h3>최신 <em>포토 리뷰</em></h3><a href="#">전체 리뷰 보기 →</a></div>
+    <div class="sec-head"><h3>최신 <em>포토 리뷰</em></h3><a href="review.html">전체 리뷰 보기 →</a></div>
     <div class="reviews">
       <div class="rv"><div class="ph" style="background:#e4eee9">📖</div><div class="tx"><div class="stars">★★★★★</div><p>사진보다 상태가 더 좋아요! 포장도 꼼꼼했어요.</p><div class="who">김** · 밤의 도서관</div></div></div>
       <div class="rv"><div class="ph" style="background:#fbeed3">🖋️</div><div class="tx"><div class="stars">★★★★★</div><p>빈티지 만년필 감성 최고. 잉크도 잘 나와요.</p><div class="who">이** · 만년필 세트</div></div></div>
@@ -331,17 +331,17 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
   <section id="cs">
     <div class="two">
       <div class="box notice">
-        <div class="sec-head"><h3>공지사항</h3><a href="#">더보기 +</a></div>
+        <div class="sec-head"><h3>공지사항</h3><span><a href="popup.html" id="noticePop" target="_blank" rel="noopener" style="margin-right:12px">📢 이벤트 팝업</a><a href="notice.html">더보기 +</a></span></div>
         <ul>
-          <li><div><span class="new">NEW</span>11월 신규 입고 도서 안내</div><span>2026.11.14</span></li>
-          <li><div>배송 일정 안내 (연말 택배 지연)</div><span>2026.11.10</span></li>
-          <li><div>상태 등급 기준이 새롭게 정리되었습니다</div><span>2026.11.03</span></li>
-          <li><div>포토 리뷰 작성 시 적립금 지급 이벤트</div><span>2026.10.28</span></li>
-          <li><div>회원 약관 일부 개정 안내</div><span>2026.10.20</span></li>
+          <li><div><span class="new">NEW</span><a href="notice.html?id=1">11월 신규 입고 도서 안내</a></div><span>2026.11.14</span></li>
+          <li><div><a href="notice.html?id=2">배송 일정 안내 (연말 택배 지연)</a></div><span>2026.11.10</span></li>
+          <li><div><a href="notice.html?id=3">상태 등급 기준이 새롭게 정리되었습니다</a></div><span>2026.11.03</span></li>
+          <li><div><a href="notice.html?id=4">포토 리뷰 작성 시 적립금 지급 이벤트</a></div><span>2026.10.28</span></li>
+          <li><div><a href="notice.html?id=5">회원 약관 일부 개정 안내</a></div><span>2026.10.20</span></li>
         </ul>
       </div>
       <div class="box" id="guestbook">
-        <div class="sec-head"><h3>방명록</h3><a href="guestbook.html">바로가기 +</a></div>
+        <div class="sec-head"><h3>방명록</h3></div>
         <p style="font-size:14.5px;color:#5b4a38;margin-bottom:18px">다시책방에 오신 분들의 한 줄 인사를 남겨주세요.<br>GitHub 계정으로 로그인해 댓글을 작성할 수 있어요.</p>
         <a href="guestbook.html" class="cta" style="background:var(--red);color:#fff">방명록 남기러 가기 →</a>
       </div>
@@ -354,14 +354,14 @@ footer li{margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
   <div class="wrap">
     <div class="f-grid">
       <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
-      <div><h6>샵</h6><ul><li><a href="#">도서</a></li><li><a href="#">문구</a></li><li><a href="#">빈티지·절판</a></li></ul></div>
-      <div><h6>고객센터</h6><ul><li><a href="#">공지사항</a></li><li><a href="#">FAQ</a></li><li><a href="#">1:1 문의</a></li></ul></div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
       <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
     </div>
     <div class="biz">
       상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
       주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
-      <a href="#">이용약관</a> · <a href="#">개인정보처리방침</a><br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
       © 2026 DASI CHAEKBANG. All rights reserved.
     </div>
   </div>
@@ -395,5 +395,17 @@ document.getElementById('newGrid').innerHTML=P.slice(0,4).map(p=>card(p)).join('
 document.getElementById('bestGrid').innerHTML=[P[1],P[5],P[0],P[4]].map((p,k)=>card(p,0,k+1)).join('');
 
 </script>
+<script>
+// 이벤트 팝업: 클릭하면 작은 새 창(window.open)으로 열고, 팝업은 8초 뒤 스스로 닫힘
+(function () {
+  var a = document.getElementById('noticePop');
+  if (!a) return;
+  a.addEventListener('click', function (e) {
+    var w = window.open(a.getAttribute('href'), 'dasiNotice', 'width=420,height=360,left=120,top=120');
+    if (w) e.preventDefault();   // 팝업이 막히면 기본 동작(새 탭)으로 열림
+  });
+})();
+</script>
+<script src="extras.js"></script>
 </body>
 </html>

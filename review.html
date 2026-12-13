@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>리뷰 | 다시책방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+<style>
+.pg-hero{margin:36px 0 8px;padding:40px 44px;border:2px solid var(--ink);border-radius:20px;background:var(--green);color:#fff;box-shadow:8px 8px 0 var(--ink)}
+.pg-hero h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.2;margin-bottom:10px}
+.pg-hero p{opacity:.92;max-width:640px}
+.pg-sec{margin-top:44px}
+.pg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.pg-tabs button,.pg-tabs a{border:2px solid var(--ink);background:var(--white);border-radius:30px;padding:8px 18px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.pg-tabs .on{background:var(--ink);color:#fff}
+.pg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 18px;color:var(--brown);font-size:14.5px}
+.pg-bar select{border:2px solid var(--ink);border-radius:10px;padding:7px 10px;font:inherit;background:var(--white)}
+</style>
+</head>
+<body>
+
+<div class="topbar">📦 운영자가 직접 검수한 상품만 판매합니다 · <b>3만원 이상 무료배송</b> · 신규 가입 시 1,000원 쿠폰</div>
+
+<!-- 헤더 / 네비게이션 -->
+<header>
+  <div class="wrap head-row">
+    <a href="index.html" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
+    <nav class="main">
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="cs.html">고객센터</a>
+      <a href="guestbook.html">방명록</a>
+      <a href="mypage.html">마이페이지</a>
+    </nav>
+    <form class="search" onsubmit="event.preventDefault();alert('검색: '+this.q.value)">
+      <input name="q" placeholder="책·문구 검색">
+      <button>🔍</button>
+    </form>
+    <div class="user-nav">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="join.html" class="btn-join">회원가입</a>
+      <a href="cart.html" class="cart" aria-label="장바구니" style="border:0">🛒<i id="cartN">0</i></a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="pg-hero"><h2>포토 리뷰</h2><p>다시책방에서 상품을 받아 본 분들의 솔직한 후기예요. (수업용 데모 후기)</p></div>
+  <div class="pg-tabs" id="rvTabs">
+    <button type="button" data-min="0" class="on">전체</button>
+    <button type="button" data-min="5">★ 5점</button>
+    <button type="button" data-min="4">★ 4점 이상</button>
+  </div>
+  <div class="pg-bar"><span id="rvCount"></span><a href="guestbook.html" class="btn btn-ghost" style="padding:7px 16px;font-size:14px">방명록 남기러 가기</a></div>
+  <div class="reviews" id="rvList"></div>
+</main>
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
+      <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
+    </div>
+    <div class="biz">
+      상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
+      주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
+      © 2026 DASI CHAEKBANG. All rights reserved.
+    </div>
+  </div>
+</footer>
+<button class="top-btn" onclick="scrollTo({top:0})" aria-label="맨 위로">↑</button>
+<script src="site.js"></script>
+<script>
+(function () {
+  var R = [
+    ['📖','#e4eee9',5,'사진보다 상태가 더 좋아요! 포장도 꼼꼼했어요.','김**','밤의 도서관'],
+    ['🖋️','#fbeed3',5,'빈티지 만년필 감성 최고. 잉크도 잘 나와요.','이**','만년필 세트'],
+    ['📓','#f3dfd8',4,'약간의 사용감 있다고 했는데 정말 딱 그 정도!','박**','기초 통계학'],
+    ['🔖','#e5e1ee',5,'절판 시집을 여기서 찾았어요. 감사합니다 😭','최**','절판 시집 모음'],
+    ['📘','#e4eee9',4,'에세이 상태 좋고 배송도 빨랐어요.','정**','천천히 걷는 법'],
+    ['✏️','#fbeed3',5,'노트 종이 질이 좋아서 만족해요. 선물용으로도 좋아요.','한**','빈티지 노트 3권'],
+    ['📔','#f3dfd8',4,'낡은 일기장 분위기가 정말 좋아요. 모서리만 조금 닳았어요.','오**','낡은 일기장'],
+    ['📗','#e5e1ee',5,'작은 문장 수업, 등급 설명 그대로라 믿음이 가요.','윤**','작은 문장 수업']
+  ];
+  var min = 0, esc = DASI.esc;
+  function render() {
+    var items = R.filter(function (r) { return r[2] >= min; });
+    document.getElementById('rvCount').textContent = '후기 ' + items.length + '개';
+    document.getElementById('rvList').innerHTML = items.map(function (r) {
+      return '<div class="rv"><div class="ph" style="background:' + r[1] + '">' + r[0] + '</div><div class="tx"><div class="stars">' +
+        '★★★★★'.slice(0, r[2]) + '☆☆☆☆☆'.slice(0, 5 - r[2]) + '</div><p>' + esc(r[3]) + '</p><div class="who">' + esc(r[4]) + ' · ' + esc(r[5]) + '</div></div></div>';
+    }).join('');
+  }
+  document.getElementById('rvTabs').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    min = +b.getAttribute('data-min');
+    [].forEach.call(this.children, function (x) { x.classList.toggle('on', x === b); });
+    render();
+  });
+  render();
+})();
+</script>
+<script src="extras.js"></script>
+</body>
+</html>

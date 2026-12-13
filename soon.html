@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>공사중 | 다시책방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+</head>
+<body>
+
+<div class="topbar">📦 운영자가 직접 검수한 상품만 판매합니다 · <b>3만원 이상 무료배송</b> · 신규 가입 시 1,000원 쿠폰</div>
+
+<!-- 헤더 / 네비게이션 -->
+<header>
+  <div class="wrap head-row">
+    <a href="index.html" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
+    <nav class="main">
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="cs.html">고객센터</a>
+      <a href="guestbook.html">방명록</a>
+      <a href="mypage.html">마이페이지</a>
+    </nav>
+    <form class="search" onsubmit="event.preventDefault();alert('검색: '+this.q.value)">
+      <input name="q" placeholder="책·문구 검색">
+      <button>🔍</button>
+    </form>
+    <div class="user-nav">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="join.html" class="btn-join">회원가입</a>
+      <a href="cart.html" class="cart" aria-label="장바구니" style="border:0">🛒<i id="cartN">0</i></a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="auth-wrap">
+    <div class="auth-card" style="text-align:center">
+      <div style="font-size:64px;line-height:1" aria-hidden="true">🚧</div>
+      <h3 style="margin-top:14px">아직 공사 중이에요</h3>
+      <p class="sub" style="margin-top:8px">이 페이지는 현재 개발 중입니다.<br>빠른 시일 안에 열 수 있도록 준비하고 있어요.</p>
+      <p class="sub" id="soonFrom" style="font-size:13px"></p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="btn btn-ghost" id="backBtn">← 이전 페이지로</button>
+        <a href="index.html" class="btn btn-green">메인으로 가기</a>
+      </div>
+      <p class="sub" style="margin-top:22px;font-size:13px"><span id="soonSec">10</span>초 뒤 메인으로 이동해요 · <a href="#" id="stopAuto" style="text-decoration:underline">이동 멈추기</a></p>
+    </div>
+  </div>
+</main>
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
+      <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
+    </div>
+    <div class="biz">
+      상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
+      주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
+      © 2026 DASI CHAEKBANG. All rights reserved.
+    </div>
+  </div>
+</footer>
+<button class="top-btn" onclick="scrollTo({top:0})" aria-label="맨 위로">↑</button>
+<script src="site.js"></script>
+<script>
+(function () {
+  // 이전 페이지로: 기록이 없으면(링크로 바로 들어온 경우) 메인으로
+  document.getElementById('backBtn').addEventListener('click', function () {
+    if (history.length > 1) history.back(); else location.href = 'index.html';
+  });
+  // 어디서 왔는지 안내 (document.referrer)
+  var from = document.getElementById('soonFrom');
+  if (document.referrer) { try { from.textContent = '이전 위치: ' + new URL(document.referrer).pathname.split('/').pop(); } catch (e) {} }
+  // 10초 뒤 자동으로 메인 이동 (setInterval / clearInterval)
+  var left = 10, sec = document.getElementById('soonSec');
+  var timer = setInterval(function () {
+    left--; sec.textContent = left;
+    if (left <= 0) { clearInterval(timer); location.replace('index.html'); }
+  }, 1000);
+  document.getElementById('stopAuto').addEventListener('click', function (e) {
+    e.preventDefault(); clearInterval(timer);
+    this.parentNode.textContent = '자동 이동을 멈췄어요.';
+  });
+})();
+</script>
+</body>
+</html>

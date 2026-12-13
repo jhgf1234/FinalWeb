@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전체 상품 | 다시책방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+<style>
+.pg-hero{margin:36px 0 8px;padding:40px 44px;border:2px solid var(--ink);border-radius:20px;background:var(--green);color:#fff;box-shadow:8px 8px 0 var(--ink)}
+.pg-hero h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,4vw,44px);letter-spacing:-.03em;line-height:1.2;margin-bottom:10px}
+.pg-hero p{opacity:.92;max-width:640px}
+.pg-sec{margin-top:44px}
+.pg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:26px 0 8px}
+.pg-tabs button,.pg-tabs a{border:2px solid var(--ink);background:var(--white);border-radius:30px;padding:8px 18px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;color:var(--ink)}
+.pg-tabs .on{background:var(--ink);color:#fff}
+.pg-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0 18px;color:var(--brown);font-size:14.5px}
+.pg-bar select{border:2px solid var(--ink);border-radius:10px;padding:7px 10px;font:inherit;background:var(--white)}
+</style>
+</head>
+<body>
+
+<div class="topbar">📦 운영자가 직접 검수한 상품만 판매합니다 · <b>3만원 이상 무료배송</b> · 신규 가입 시 1,000원 쿠폰</div>
+
+<!-- 헤더 / 네비게이션 -->
+<header>
+  <div class="wrap head-row">
+    <a href="index.html" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
+    <nav class="main">
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="cs.html">고객센터</a>
+      <a href="guestbook.html">방명록</a>
+      <a href="mypage.html">마이페이지</a>
+    </nav>
+    <form class="search" onsubmit="event.preventDefault();alert('검색: '+this.q.value)">
+      <input name="q" placeholder="책·문구 검색">
+      <button>🔍</button>
+    </form>
+    <div class="user-nav">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="join.html" class="btn-join">회원가입</a>
+      <a href="cart.html" class="cart" aria-label="장바구니" style="border:0">🛒<i id="cartN">0</i></a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="pg-hero"><h2 id="shopTitle">전체 상품</h2><p id="shopDesc">다시책방의 모든 상품을 한곳에서 둘러보세요.</p></div>
+  <div class="pg-tabs" id="shopTabs"></div>
+  <div class="pg-bar"><span id="shopCount"></span>
+    <label>정렬 <select id="shopSort"><option value="new">신상품순</option><option value="best">인기순</option><option value="low">낮은 가격순</option><option value="high">높은 가격순</option></select></label></div>
+  <div class="grid4" id="shopGrid"></div>
+  <p id="shopEmpty" style="display:none;text-align:center;color:var(--brown);padding:50px 0">이 분류에는 아직 상품이 없어요.</p>
+</main>
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
+      <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
+    </div>
+    <div class="biz">
+      상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
+      주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
+      © 2026 DASI CHAEKBANG. All rights reserved.
+    </div>
+  </div>
+</footer>
+<button class="top-btn" onclick="scrollTo({top:0})" aria-label="맨 위로">↑</button>
+<script src="site.js"></script>
+<script>
+(function () {
+  var CATS = {
+    all:        { label: '전체',        title: '전체 상품',      desc: '다시책방의 모든 상품을 한곳에서 둘러보세요.', has: null },
+    book:       { label: '도서',        title: '도서',           desc: '소설·에세이·인문·학습까지, 다시 펼쳐도 좋은 책들.', has: ['소설','에세이','인문','학습'] },
+    study:      { label: '학습서',      title: '학습서',         desc: '새 학기 전공서와 학습서를 합리적인 가격에.', has: ['학습'] },
+    stationery: { label: '문구',        title: '문구',           desc: '노트와 필기구, 다시 쓰는 즐거움.', has: ['문구'] },
+    vintage:    { label: '빈티지 · 절판', title: '빈티지 · 절판', desc: '지금은 구할 수 없는 절판 도서와 빈티지 문구.', has: ['절판','빈티지'] }
+  };
+  var BEST = ['b2','s2','b1','s1','b3','b4','v1','v2'];
+  var q = new URLSearchParams(location.search);
+  var cat = CATS[q.get('cat')] ? q.get('cat') : 'all';
+  var sort = ['new','best','low','high'].indexOf(q.get('sort')) >= 0 ? q.get('sort') : 'new';
+  var won = function (n) { return n.toLocaleString() + '원'; };
+  var esc = DASI.esc;
+
+  function card(p) {
+    return '<div class="card"><div class="thumb" style="background:' + esc(p.color) + '22">' +
+      '<div class="cover" style="background:' + esc(p.color) + '">' + esc(p.name) + '<small>' + esc(p.cat) + ' · 다시책방</small></div>' +
+      '<span class="stat">' + esc(p.grade) + '등급</span>' +
+      (p.old ? '<span class="badge">' + Math.round((1 - p.price / p.old) * 100) + '%</span>' : '') +
+      '<button class="heart ' + (DASI.wish.has(p.id) ? 'on' : '') + '" data-wish="' + esc(p.id) + '" aria-label="찜하기">♥</button></div>' +
+      '<div class="info"><span class="cat-n">' + esc(p.cat) + '</span><h5>' + esc(p.name) + '</h5>' +
+      '<div class="price"><b>' + won(p.price) + '</b>' + (p.old ? '<s>' + won(p.old) + '</s>' : '') + '</div>' +
+      '<button class="add" data-add="' + esc(p.id) + '">장바구니 담기</button></div></div>';
+  }
+  function list() {
+    var c = CATS[cat], items = DASI.PRODUCTS.filter(function (p) { return !c.has || c.has.indexOf(p.cat) >= 0; });
+    if (sort === 'best') items.sort(function (a, b) { return BEST.indexOf(a.id) - BEST.indexOf(b.id); });
+    if (sort === 'low') items.sort(function (a, b) { return a.price - b.price; });
+    if (sort === 'high') items.sort(function (a, b) { return b.price - a.price; });
+    return items;
+  }
+  function render() {
+    var c = CATS[cat], items = list();
+    document.getElementById('shopTitle').textContent = c.title;
+    document.getElementById('shopDesc').textContent = c.desc;
+    document.title = c.title + ' | 다시책방';
+    document.getElementById('shopCount').textContent = '상품 ' + items.length + '개';
+    document.getElementById('shopGrid').innerHTML = items.map(card).join('');
+    document.getElementById('shopEmpty').style.display = items.length ? 'none' : 'block';
+    document.getElementById('shopSort').value = sort;
+    document.getElementById('shopTabs').innerHTML = Object.keys(CATS).map(function (k) {
+      return '<button type="button" data-cat="' + k + '" class="' + (k === cat ? 'on' : '') + '">' + CATS[k].label + '</button>';
+    }).join('');
+  }
+  // 이벤트 위임: 탭, 찜, 장바구니 담기를 부모 한 곳에서 처리
+  document.querySelector('main').addEventListener('click', function (e) {
+    var t = e.target.closest('[data-cat]');
+    if (t) { cat = t.getAttribute('data-cat'); history.replaceState(null, '', 'shop.html?cat=' + cat + (sort !== 'new' ? '&sort=' + sort : '')); render(); return; }
+    var w = e.target.closest('[data-wish]');
+    if (w) { DASI.wish.toggle(w.getAttribute('data-wish'), w); return; }
+    var a = e.target.closest('[data-add]');
+    if (a) DASI.cart.add(a.getAttribute('data-add'));
+  });
+  document.getElementById('shopSort').addEventListener('change', function () {
+    sort = this.value;
+    history.replaceState(null, '', 'shop.html?cat=' + cat + '&sort=' + sort);
+    render();
+  });
+  render();
+})();
+</script>
+<script src="extras.js"></script>
+</body>
+</html>

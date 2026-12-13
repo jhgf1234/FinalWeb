@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>고객센터 | 다시책방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+<style>
+.cs-faq details{border-bottom:1.5px dashed var(--line);padding:12px 0}
+.cs-faq summary{cursor:pointer;font-weight:700}
+.cs-faq p{margin-top:8px;color:var(--brown);font-size:14.5px}
+.cs-form{margin-top:18px}
+.cs-form iframe{width:100%;height:760px;border:2px solid var(--ink);border-radius:14px;background:#fff}
+.cs-wait{border:2px dashed var(--brown);border-radius:14px;padding:34px 22px;text-align:center;color:var(--brown)}
+@media print{.topbar,header,footer,.top-btn,.no-print{display:none!important}.auth-card{box-shadow:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar">📦 운영자가 직접 검수한 상품만 판매합니다 · <b>3만원 이상 무료배송</b> · 신규 가입 시 1,000원 쿠폰</div>
+
+<!-- 헤더 / 네비게이션 -->
+<header>
+  <div class="wrap head-row">
+    <a href="index.html" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
+    <nav class="main">
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="cs.html">고객센터</a>
+      <a href="guestbook.html">방명록</a>
+      <a href="mypage.html">마이페이지</a>
+    </nav>
+    <form class="search" onsubmit="event.preventDefault();alert('검색: '+this.q.value)">
+      <input name="q" placeholder="책·문구 검색">
+      <button>🔍</button>
+    </form>
+    <div class="user-nav">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="join.html" class="btn-join">회원가입</a>
+      <a href="cart.html" class="cart" aria-label="장바구니" style="border:0">🛒<i id="cartN">0</i></a>
+    </div>
+  </div>
+</header>
+<main class="wrap">
+  <div class="auth-wrap wide">
+    <div class="auth-card">
+      <h3>고객센터</h3>
+      <p class="sub">궁금한 점이나 요청을 남겨주시면 확인 후 답변드려요. 실제 개인정보는 입력하지 말아 주세요(수업용 데모).</p>
+
+      <div class="cs-faq" id="faq">
+        <details open><summary>상품 상태는 어떻게 확인하나요?</summary><p>상품마다 상태 등급과 사진을 함께 안내합니다. 궁금한 점은 아래 문의 폼으로 남겨 주세요.</p></details>
+        <details><summary>배송은 얼마나 걸리나요?</summary><p>결제 후 영업일 기준 2~3일 안에 출고되는 것을 목표로 합니다. (데모 안내)</p></details>
+        <details><summary>반품·교환은 가능한가요?</summary><p>상품 설명과 다를 경우 수령 후 7일 이내 문의해 주세요. (데모 안내)</p></details>
+      </div>
+
+      <div id="inquiry" style="scroll-margin-top:90px"></div><div class="cs-form" id="csForm"></div>
+
+      <div class="no-print" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+        <button type="button" class="btn btn-ghost" id="printBtn">🖨 이용 안내 인쇄</button>
+        <a href="index.html" class="btn btn-green">메인으로</a>
+      </div>
+    </div>
+  </div>
+</main>
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
+      <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
+    </div>
+    <div class="biz">
+      상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
+      주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
+      © 2026 DASI CHAEKBANG. All rights reserved.
+    </div>
+  </div>
+</footer>
+<button class="top-btn" onclick="scrollTo({top:0})" aria-label="맨 위로">↑</button>
+<script src="site.js"></script>
+<script>
+// 구글 폼 임베드: 구글 폼 → 보내기 → < > 임베드 탭에서 복사한 주소의 src 값을 아래에 붙여 넣으세요.
+var FORM_URL = '';   // 예: https://docs.google.com/forms/d/e/....../viewform?embedded=true
+(function () {
+  var box = document.getElementById('csForm');
+  if (FORM_URL) {
+    box.innerHTML = '<iframe src="' + FORM_URL + '" title="1:1 문의 폼" loading="lazy">불러오는 중…</iframe>';
+  } else {
+    box.innerHTML = '<div class="cs-wait">📝 1:1 문의 폼을 준비하고 있어요.<br>잠시 뒤 다시 확인해 주세요.</div>';
+  }
+  // 인쇄: window.print() + onbeforeprint / onafterprint
+  document.getElementById('printBtn').addEventListener('click', function () { window.print(); });
+  window.onbeforeprint = function () { document.title = '다시책방 고객센터 안내'; };
+  window.onafterprint = function () { document.title = '고객센터 | 다시책방'; };
+})();
+</script>
+<script src="extras.js"></script>
+</body>
+</html>
