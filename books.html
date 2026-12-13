@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중고도서 비교·담기 | 다시책방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+<link rel="stylesheet" href="books.css">
+</head>
+<body>
+
+<div class="topbar">📦 운영자가 직접 검수한 상품만 판매합니다 · <b>3만원 이상 무료배송</b> · 신규 가입 시 1,000원 쿠폰</div>
+
+<!-- 헤더 / 네비게이션 -->
+<header>
+  <div class="wrap head-row">
+    <a href="index.html" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
+    <nav class="main">
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="sell.html">책 팔기</a>
+      <a href="cs.html">고객센터</a>
+      <a href="guestbook.html">방명록</a>
+      <a href="mypage.html">마이페이지</a>
+    </nav>
+    <form class="search" onsubmit="event.preventDefault();alert('검색: '+this.q.value)">
+      <input name="q" placeholder="책·문구 검색">
+      <button>🔍</button>
+    </form>
+    <div class="user-nav">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="join.html" class="btn-join">회원가입</a>
+      <a href="cart.html" class="cart" aria-label="장바구니" style="border:0">🛒<i id="cartN">0</i></a>
+    </div>
+  </div>
+</header>
+<!-- ===== 메인: 찾기(필터) → 비교/선택(상세 패널) → 담기(장바구니 드로어) ===== -->
+<main class="wrap bkp">
+  <div class="bk-hero"><h2>중고도서 <em>비교하고 담기</em></h2><p>상태 등급별 가격과 배송비 포함 총액을 한눈에 비교해 보세요.</p></div>
+
+  <!-- [기능3] 필터 바: 검색어 / 카테고리 / 상태 등급 / 절판 / 정렬 (변경 즉시 renderList 실행) -->
+  <section class="bk-filter" aria-label="필터">
+    <input id="fQ" type="search" placeholder="제목·저자 검색" autocomplete="off">
+    <select id="fCat"><option value="">전체 장르</option></select>
+    <select id="fGrade"><option value="">전체 등급</option><option>최상</option><option>상</option><option>중</option></select>
+    <label class="bk-chk"><input id="fOop" type="checkbox"> 절판 도서만</label>
+    <!-- [기능2] 정렬: '배송비 포함 낮은순' = price + shippingFee -->
+    <select id="fSort">
+      <option value="rec">추천순</option>
+      <option value="total">배송비 포함 낮은순</option>
+      <option value="price">책값 낮은순</option>
+      <option value="priceDesc">책값 높은순</option>
+    </select>
+    <button type="button" id="openCart" class="bk-cartbtn">🧺 담은 책 <b id="bkCount">0</b></button>
+  </section>
+  <p id="bkResult" class="bk-result"></p>
+  <div id="bkGrid" class="bk-grid"></div>
+  <p id="bkEmpty" class="bk-empty" hidden>조건에 맞는 책이 없어요. 필터를 바꿔 보세요.</p>
+</main>
+
+<!-- ===== [기능1·2] 상세 패널: 실물 뷰어 + 등급 비교 카드 ===== -->
+<div id="detailBg" class="bk-bg" hidden>
+  <div class="bk-detail" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+    <button type="button" class="bk-x" id="dClose" aria-label="닫기">×</button>
+    <div class="bk-dgrid">
+      <div class="bk-viewer">
+        <div class="bk-tabs" id="vTabs"></div>
+        <img id="vImg" alt="">
+        <p id="vDesc" class="bk-vdesc"></p>
+      </div>
+      <div class="bk-dinfo">
+        <span id="dOop" class="bk-oop" hidden>절판</span>
+        <h3 id="dTitle"></h3>
+        <p id="dMeta" class="bk-meta"></p>
+        <h5>등급별 비교 (카드를 눌러 선택)</h5>
+        <div class="bk-grades" id="dGrades"></div>
+        <h5>선택한 등급 상태 체크리스트</h5>
+        <div class="bk-badges" id="dBadges"></div>
+        <div class="bk-sum" id="dSum"></div>
+        <button type="button" class="bk-add big" id="dAdd">장바구니 담기</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== [기능3] 장바구니 드로어 ===== -->
+<div id="cartBg" class="bk-bg" hidden>
+  <aside class="bk-drawer" role="dialog" aria-modal="true" aria-label="장바구니">
+    <div class="bk-dh"><h3>장바구니</h3><button type="button" class="bk-x static" id="cClose" aria-label="닫기">×</button></div>
+    <div id="cList" class="bk-clist"></div>
+    <div class="bk-cf">
+      <div class="bk-row"><span>책값 합계</span><b id="cBooks">0원</b></div>
+      <div class="bk-row"><span>배송비 합계</span><b id="cShip">0원</b></div>
+      <div class="bk-row bk-tot"><span>총 결제금액</span><b id="cTotal">0원</b></div>
+      <button type="button" class="bk-add big" id="cPay">결제하기 (데모)</button>
+    </div>
+  </aside>
+</div>
+
+<div id="bkToast" class="bk-toast" role="status" aria-live="polite"></div>
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li><li><a href="sell.html">책 팔기</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
+      <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
+    </div>
+    <div class="biz">
+      상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
+      주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
+      © 2026 DASI CHAEKBANG. All rights reserved.
+    </div>
+  </div>
+</footer>
+<button class="top-btn" onclick="scrollTo({top:0})" aria-label="맨 위로">↑</button>
+<script src="site.js"></script>
+<script src="extras.js"></script>
+<script src="books.js"></script>
+</body>
+</html>

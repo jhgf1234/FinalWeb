@@ -1,0 +1,22 @@
+/* ===== sell.css : 책 팔기 페이지 ===== */
+.sl-grid{display:grid;grid-template-columns:7fr 4fr;gap:24px;margin-top:22px;align-items:start}
+.sl-card{border:2px solid var(--ink);border-radius:16px;background:var(--white);padding:22px;box-shadow:5px 5px 0 var(--ink)}
+.sl-card h3,.sl-list h3{font-family:var(--serif);font-size:20px;margin-bottom:14px}
+.sl-card label{display:block;font-weight:700;font-size:14px;margin-bottom:12px}
+.sl-card input:not([type=checkbox]),.sl-card select{display:block;width:100%;margin-top:6px;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;font:inherit;background:var(--white)}
+.sl-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sl-card .bk-chk input{width:auto;display:inline;margin:0 6px 0 0}
+#sPrev{max-width:160px;border:2px solid var(--ink);border-radius:10px;margin-top:6px}
+.sl-err{color:var(--red);font-weight:700;font-size:14px;min-height:20px}
+.sl-side{position:sticky;top:90px}
+.sl-price{font-family:var(--serif);font-size:38px;font-weight:900;color:var(--red);margin:6px 0}
+.sl-note{color:var(--brown);font-size:13.5px;line-height:1.6;margin-bottom:12px}
+.sl-side .bk-add{margin-top:14px}
+.sl-list{margin-top:36px}
+.sl-item{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;border:2px solid var(--ink);border-radius:14px;background:var(--white);padding:14px 18px;margin-bottom:10px}
+.sl-item b{font-family:var(--serif);font-size:17px}
+.sl-item small{display:block;color:var(--brown);margin-top:2px}
+.sl-stat{background:var(--gold);color:var(--ink);font-weight:700;font-size:12.5px;border-radius:12px;padding:3px 12px}
+.sl-item button{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;font-weight:700}
+.sl-empty{color:var(--brown);padding:24px 0}
+@media(max-width:820px){.sl-grid{grid-template-columns:1fr}.sl-side{position:static}}

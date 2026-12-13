@@ -1,0 +1,104 @@
+/* ===== books.css : 중고도서 비교·담기 페이지 전용 스타일 (색은 site.css 변수 사용) ===== */
+.bkp{padding-bottom:60px}
+.bk-hero{margin:30px 0 18px}
+.bk-hero h2{font-family:var(--serif);font-weight:900;font-size:clamp(26px,4vw,38px);letter-spacing:-.03em}
+.bk-hero em{color:var(--red);font-style:normal}
+.bk-hero p{color:var(--brown);margin-top:6px}
+
+/* 필터 바 */
+.bk-filter{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:14px;border:2px solid var(--ink);border-radius:16px;background:var(--white);box-shadow:5px 5px 0 var(--ink)}
+.bk-filter input[type=search],.bk-filter select{border:2px solid var(--ink);border-radius:10px;padding:9px 12px;font:inherit;background:var(--white)}
+.bk-filter input[type=search]{flex:1;min-width:180px}
+.bk-filter .bk-chk{display:flex;gap:6px;align-items:center;font-weight:700;font-size:14.5px;cursor:pointer}
+.bk-cartbtn{margin-left:auto;border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:30px;padding:9px 18px;font:inherit;font-weight:700;cursor:pointer}
+.bk-cartbtn b{background:var(--red);border-radius:12px;padding:1px 8px;margin-left:4px}
+.bk-result{margin:16px 2px 10px;color:var(--brown);font-size:14.5px}
+.bk-empty{text-align:center;color:var(--brown);padding:60px 0}
+
+/* 도서 카드 */
+.bk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.bk-card{border:2px solid var(--ink);border-radius:16px;background:var(--white);overflow:hidden;display:flex;flex-direction:column}
+.bk-card .bk-im{position:relative;background:var(--paper);cursor:pointer;padding:14px 0 6px;text-align:center}
+.bk-card .bk-im img{height:190px;width:auto;filter:drop-shadow(4px 4px 0 rgba(43,33,24,.25))}
+.bk-oop{display:inline-block;background:var(--red);color:#fff;font-size:12px;font-weight:700;padding:2px 10px;border-radius:12px}
+.bk-card .bk-im .bk-oop{position:absolute;left:10px;top:10px}
+.bk-card .bk-in{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.bk-card .bk-cat{font-size:12px;color:var(--brown)}
+.bk-card h4{font-family:var(--serif);font-size:17px;cursor:pointer;line-height:1.3}
+.bk-card .bk-au{font-size:13px;color:var(--brown)}
+.bk-chips{display:flex;gap:6px}
+.bk-chips button{flex:1;border:2px solid var(--ink);background:var(--white);border-radius:20px;padding:4px 0;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.bk-chips button.on{background:var(--ink);color:#fff}
+.bk-chips button:disabled{opacity:.35;cursor:not-allowed}
+.bk-badges{display:flex;gap:6px;flex-wrap:wrap}
+.bk-badges span{font-size:12px;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.bk-badges span.warn{border-color:var(--gold);background:#fbeed3}
+.bk-badges span.bad{border-color:var(--red);background:#f3dfd8}
+.bk-price{display:flex;flex-direction:column;gap:2px;font-size:13.5px;color:var(--brown)}
+.bk-price .bk-tot{font-size:20px;font-weight:900;color:var(--red);font-family:var(--serif)}
+.bk-acts{display:flex;gap:8px;margin-top:auto}
+.bk-acts button{flex:1;border:2px solid var(--ink);border-radius:10px;padding:9px 0;font:inherit;font-weight:700;cursor:pointer}
+.bk-acts .bk-detailbtn{background:var(--white)}
+.bk-add,.bk-acts .bk-quick{background:var(--green);color:#fff}
+.bk-add{border:2px solid var(--ink);border-radius:10px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer}
+.bk-add.big{width:100%;padding:13px;font-size:16px}
+
+/* 오버레이 공통 */
+.bk-bg{position:fixed;inset:0;background:rgba(43,33,24,.55);z-index:300;display:flex;align-items:center;justify-content:center;padding:20px}
+.bk-bg[hidden]{display:none}
+.bk-x{position:absolute;right:14px;top:10px;border:0;background:none;font-size:28px;cursor:pointer;color:var(--brown)}
+.bk-x.static{position:static}
+
+/* 상세 패널 */
+.bk-detail{position:relative;background:var(--white);border:2px solid var(--ink);border-radius:18px;box-shadow:8px 8px 0 var(--ink);width:100%;max-width:980px;max-height:calc(100vh - 40px);overflow:auto;padding:28px}
+.bk-dgrid{display:grid;grid-template-columns:minmax(260px,5fr) 7fr;gap:28px}
+.bk-viewer{background:var(--paper);border:2px solid var(--ink);border-radius:14px;padding:14px;text-align:center}
+.bk-tabs{display:flex;gap:6px;margin-bottom:10px}
+.bk-tabs button{flex:1;border:2px solid var(--ink);background:var(--white);border-radius:20px;padding:6px 0;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.bk-tabs button.on{background:var(--ink);color:#fff}
+#vImg{width:100%;max-height:360px;object-fit:contain;background:#fff;border-radius:10px}
+.bk-vdesc{margin-top:10px;font-size:14px;color:var(--brown);line-height:1.6;text-align:left}
+.bk-dinfo h3{font-family:var(--serif);font-size:26px;margin:6px 0 4px}
+.bk-dinfo h5{margin:18px 0 8px;font-size:14px;color:var(--brown)}
+.bk-meta{color:var(--brown);font-size:14px}
+.bk-grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bk-gcard{border:2px solid var(--ink);border-radius:14px;background:var(--white);padding:12px;text-align:left;font:inherit;cursor:pointer}
+.bk-gcard.on{background:var(--green);color:#fff;box-shadow:4px 4px 0 var(--ink)}
+.bk-gcard:disabled{opacity:.4;cursor:not-allowed}
+.bk-gcard b{display:block;font-size:17px;margin-bottom:4px}
+.bk-gcard small{display:block;font-size:12.5px;opacity:.85;line-height:1.5}
+.bk-gcard .bk-t{font-weight:900;font-size:16px;margin-top:4px}
+.bk-sum{margin:16px 0;padding:12px 14px;border:2px dashed var(--ink);border-radius:12px;font-size:14.5px;line-height:1.8}
+.bk-sum b{color:var(--red)}
+
+/* 장바구니 드로어 */
+#cartBg{justify-content:flex-end;padding:0}
+.bk-drawer{background:var(--white);width:100%;max-width:420px;height:100%;display:flex;flex-direction:column;border-left:2px solid var(--ink)}
+.bk-dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:2px solid var(--ink)}
+.bk-dh h3{font-family:var(--serif);font-size:22px}
+.bk-clist{flex:1;overflow:auto;padding:12px 20px}
+.bk-line{display:grid;grid-template-columns:56px 1fr auto;gap:10px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.bk-line img{width:56px;height:74px;object-fit:contain;background:var(--paper);border-radius:6px}
+.bk-line h6{font-size:14.5px;margin-bottom:2px}
+.bk-line small{color:var(--brown);display:block;font-size:12.5px}
+.bk-qty{display:flex;align-items:center;gap:6px;margin-top:6px}
+.bk-qty button{width:26px;height:26px;border:2px solid var(--ink);background:var(--white);border-radius:8px;font-weight:900;cursor:pointer}
+.bk-line .bk-rm{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;font-size:13px;align-self:start}
+.bk-line .bk-sub{font-weight:700;text-align:right;align-self:end;font-size:14.5px}
+.bk-cf{border-top:2px solid var(--ink);padding:16px 20px;display:flex;flex-direction:column;gap:6px}
+.bk-cf .bk-row{display:flex;justify-content:space-between;font-size:14.5px}
+.bk-cf .bk-tot{font-size:19px;font-weight:900;margin:4px 0 8px}
+.bk-cf .bk-tot b{color:var(--red)}
+.bk-cempty{text-align:center;color:var(--brown);padding:60px 0}
+
+/* 토스트 */
+.bk-toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:var(--ink);color:#fff;padding:12px 24px;border-radius:30px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:400}
+.bk-toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media(max-width:760px){.bk-dgrid{grid-template-columns:1fr}.bk-grades{grid-template-columns:1fr}.bk-detail{padding:20px}}
+/* site.css의 input/select 전역 스타일(width:100% 등)을 이 필터 바에서는 덮어씀 */
+.bk-filter input[type=search],.bk-filter select{width:auto;margin:0;height:auto}
+.bk-filter input[type=search]{flex:1 1 200px;min-width:180px}
+.bk-filter input[type=checkbox]{width:auto;margin:0}
+.bk-filter .bk-chk{width:auto;margin:0}
+.bk-filter{margin-top:22px}

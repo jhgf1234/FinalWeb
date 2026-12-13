@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>책 팔기 | 다시책방</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;900&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+
+<link rel="stylesheet" href="books.css">
+<link rel="stylesheet" href="sell.css">
+</head>
+<body>
+
+<div class="topbar">📦 운영자가 직접 검수한 상품만 판매합니다 · <b>3만원 이상 무료배송</b> · 신규 가입 시 1,000원 쿠폰</div>
+
+<!-- 헤더 / 네비게이션 -->
+<header>
+  <div class="wrap head-row">
+    <a href="index.html" class="logo"><span class="logo-mark">다</span><span>다시책방<small>USED BOOKS &amp; STATIONERY</small></span></a>
+    <nav class="main">
+      <a href="intro.html">소개</a>
+      <a href="shop.html">샵</a>
+      <a href="review.html">리뷰</a>
+      <a href="sell.html">책 팔기</a>
+      <a href="cs.html">고객센터</a>
+      <a href="guestbook.html">방명록</a>
+      <a href="mypage.html">마이페이지</a>
+    </nav>
+    <form class="search" onsubmit="event.preventDefault();alert('검색: '+this.q.value)">
+      <input name="q" placeholder="책·문구 검색">
+      <button>🔍</button>
+    </form>
+    <div class="user-nav">
+      <a href="login.html" class="btn-login">로그인</a>
+      <a href="join.html" class="btn-join">회원가입</a>
+      <a href="cart.html" class="cart" aria-label="장바구니" style="border:0">🛒<i id="cartN">0</i></a>
+    </div>
+  </div>
+</header>
+<main class="wrap bkp">
+  <div class="bk-hero"><h2>내 책 <em>팔기</em></h2><p>읽고 난 책을 올려 주세요. 상태를 알려 주시면 예상 매입가를 바로 계산해 드려요. (수업용 데모 · 실제 매입은 이루어지지 않아요)</p></div>
+
+  <div class="sl-grid">
+    <!-- 1단계: 신청 폼. 입력이 바뀔 때마다 예상 매입가를 다시 계산(calc) -->
+    <form id="slForm" class="sl-card" novalidate>
+      <h3>① 책 정보와 상태</h3>
+      <label>책 제목<input id="sTitle" maxlength="40" placeholder="예) 밤의 도서관"></label>
+      <label>저자<input id="sAuthor" maxlength="20" placeholder="예) 이서윤"></label>
+      <div class="sl-two">
+        <label>정가(원)<input id="sList" type="number" min="1000" step="500" placeholder="예) 15000"></label>
+        <label>장르<select id="sCat"><option>소설</option><option>에세이</option><option>인문</option><option>학습</option><option>시</option></select></label>
+      </div>
+      <div class="sl-two">
+        <label>전체 상태 등급<select id="sGrade"><option>최상</option><option selected>상</option><option>중</option></select></label>
+        <label>밑줄·필기<select id="sUnder"><option>없음</option><option>적음</option><option>보통</option></select></label>
+      </div>
+      <div class="sl-two">
+        <label>표지 마모<select id="sWear"><option>양호</option><option>약간</option><option>심함</option></select></label>
+        <label>변색<select id="sDisc"><option>없음</option><option>보통</option><option>심함</option></select></label>
+      </div>
+      <label class="bk-chk" style="margin:6px 0 10px"><input id="sOop" type="checkbox"> 절판된 책이에요</label>
+      <label>실물 사진 (선택, 미리보기만 하고 저장하지 않아요)<input id="sPhoto" type="file" accept="image/*"></label>
+      <img id="sPrev" alt="선택한 사진 미리보기" hidden>
+      <p id="sErr" class="sl-err" role="alert"></p>
+    </form>
+
+    <!-- 2단계: 예상 매입가 + 신청 -->
+    <aside class="sl-card sl-side">
+      <h3>② 예상 매입가</h3>
+      <div class="sl-price" id="sPrice">0원</div>
+      <p class="sl-note" id="sBasis">정가를 입력하면 계산돼요.</p>
+      <div class="bk-badges" id="sBadges"></div>
+      <button type="submit" form="slForm" class="bk-add big" id="sSubmit">판매 신청하기</button>
+    </aside>
+  </div>
+
+  <!-- 3단계: 내 신청 내역 (localStorage) -->
+  <section class="sl-list">
+    <h3>③ 내 판매 신청 내역 <span id="sCount"></span></h3>
+    <div id="sList2"></div>
+  </section>
+</main>
+<div id="bkToast" class="bk-toast" role="status" aria-live="polite"></div>
+<!-- 푸터 -->
+<footer>
+  <div class="wrap">
+    <div class="f-grid">
+      <div><div class="f-logo">다시책방</div>다시 읽고, 다시 쓰다.<br>직접 검수한 중고 도서·문구 소규모 마켓</div>
+      <div><h6>샵</h6><ul><li><a href="shop.html?cat=book">도서</a></li><li><a href="shop.html?cat=stationery">문구</a></li><li><a href="shop.html?cat=vintage">빈티지·절판</a></li><li><a href="sell.html">책 팔기</a></li></ul></div>
+      <div><h6>고객센터</h6><ul><li><a href="notice.html">공지사항</a></li><li><a href="cs.html#faq">FAQ</a></li><li><a href="cs.html#inquiry">1:1 문의</a></li></ul></div>
+      <div><h6>내 정보</h6><ul><li><a href="login.html">로그인</a></li><li><a href="join.html">회원가입</a></li><li><a href="mypage.html">마이페이지</a></li><li><a href="cart.html">장바구니</a></li><li><a href="guestbook.html">방명록</a></li></ul></div>
+    </div>
+    <div class="biz">
+      상호 다시책방 · 대표 전준희 · 사업자등록번호 000-00-00000 · 통신판매업신고 제0000-대전-0000호<br>
+      주소 대전광역시 ○○구 ○○로 00 · 이메일 hello@dasichaek.kr<br>
+      <a href="#" data-doc="terms">이용약관</a> · <a href="#" data-doc="privacy">개인정보처리방침</a><br>
+      © 2026 DASI CHAEKBANG. All rights reserved.
+    </div>
+  </div>
+</footer>
+<button class="top-btn" onclick="scrollTo({top:0})" aria-label="맨 위로">↑</button>
+<script src="site.js"></script>
+<script src="extras.js"></script>
+<script src="sell.js"></script>
+</body>
+</html>
