@@ -57,7 +57,11 @@
     { id: 'v1', name: '절판 시집 모음',   cat: '절판',   color: '#8a3a26', price: 15000, old: 0,     grade: 'A' },
     { id: 'v2', name: '낡은 일기장',     cat: '빈티지', color: '#5a6b3a', price: 11000, old: 0,     grade: 'B' }
   ];
-  var product = function (id) { return PRODUCTS.find(function (p) { return p.id === id; }); };
+  // 다른 페이지(예: 책 비교)가 등록한 상품도 장바구니에서 쓸 수 있게 localStorage('dasi_extra_products')에 보관
+  var EXTRA_KEY = 'dasi_extra_products';
+  var extras = function () { return LS.get(EXTRA_KEY, {}); };
+  var registerProduct = function (p) { var m = extras(); m[p.id] = p; LS.set(EXTRA_KEY, m); };
+  var product = function (id) { return PRODUCTS.find(function (p) { return p.id === id; }) || extras()[id]; };
   var cover = function (p) {
     return '<span class="mini" style="background:' + esc(p.color) + '">' + esc(p.name) + '</span>';
   };
@@ -198,6 +202,15 @@
     _k: function () { var u = current(); return cartKey(u && u.id); },
     get: function () { return LS.get(this._k(), []).filter(function (i) { return product(i.id); }); },
     save: function (a) { LS.set(this._k(), a); badge(); },
+    // 정확한 수량으로 맞춤 (없으면 새로 담음, 0 이하면 삭제). 책 비교 페이지가 자기 담은 책 목록과 동기화할 때 사용
+    put: function (id, qty) {
+      if (!product(id)) return;
+      var a = this.get(), it = a.find(function (i) { return i.id === id; });
+      if (qty <= 0) { this.save(a.filter(function (i) { return i.id !== id; })); return; }
+      qty = Math.min(MAX_QTY, qty);
+      if (it) it.qty = qty; else a.push({ id: id, qty: qty });
+      this.save(a);
+    },
     add: function (id, qty) {
       qty = qty || 1;
       var p = product(id); if (!p) return;
@@ -314,7 +327,7 @@
 
   /* ---------- 외부로 공개 ---------- */
   window.DASI = {
-    PRODUCTS: PRODUCTS, product: product, cover: cover, won: won, esc: esc, fmtPhone: fmtPhone, v: v,
+    PRODUCTS: PRODUCTS, product: product, registerProduct: registerProduct, cover: cover, won: won, esc: esc, fmtPhone: fmtPhone, v: v,
     FREE_SHIP: FREE_SHIP, MAX_QTY: MAX_QTY, ship: ship, safeNext: safeNext,
     findUser: findUser, current: current, register: register, login: login, logout: logout,
     updateUser: updateUser, changePassword: changePassword, verifyPassword: verifyPassword,

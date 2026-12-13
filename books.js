@@ -129,6 +129,7 @@
   var cart = [];           // [{ id, grade, qty }]
   try { cart = JSON.parse(localStorage.getItem('dasiBooksCart') || '[]'); } catch (e) { cart = []; }
   var saveCart = function () { try { localStorage.setItem('dasiBooksCart', JSON.stringify(cart)); } catch (e) {} };
+  // (페이지가 열릴 때 syncFromMain()으로 메인 장바구니와 맞춘다. 아래 [F] 참고)
 
   /* ---------- [D] 목록 렌더 + 필터/정렬 ---------- */
   function shownGrade(b) {                       // 카드에 표시할 등급: 필터 등급 > 직접 고른 등급 > 최저 총액 등급
@@ -205,10 +206,26 @@
     var t = $('bkToast'); t.textContent = msg; t.classList.add('show');
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2000);
   }
+  /* 메인 장바구니(site.js의 DASI.cart)와 연결: 책+등급을 상품으로 등록하고 같은 수량으로 맞춘다 */
+  var pid = function (l) { return l.id + '-' + l.grade; };
+  function mirror(l, qty) {
+    if (!window.DASI || !DASI.cart) return;
+    var b = byId(l.id), o = b.options[l.grade];
+    DASI.registerProduct({ id: pid(l), name: b.title + ' [' + l.grade + ']', cat: b.cat, color: b.color, price: o.price, old: 0, grade: l.grade });
+    DASI.cart.put(pid(l), qty);
+  }
+  function syncFromMain() {                        // 메인 장바구니에서 이미 주문·삭제된 책은 이 목록에서도 뺀다
+    if (!window.DASI || !DASI.cart) return;
+    var main = DASI.cart.get();
+    cart = cart.filter(function (l) { return main.some(function (i) { return i.id === pid(l); }); })
+               .map(function (l) { var i = main.filter(function (x) { return x.id === pid(l); })[0]; l.qty = i.qty; return l; });
+    saveCart();
+  }
   function addToCart(id, grade) {                // 같은 책+등급이면 수량만 증가
     var line = cart.filter(function (l) { return l.id === id && l.grade === grade; })[0];
-    if (line) line.qty++; else cart.push({ id: id, grade: grade, qty: 1 });
-    saveCart(); renderCart(); toast('장바구니에 담겼습니다');
+    if (line) line.qty++; else { line = { id: id, grade: grade, qty: 1 }; cart.push(line); }
+    mirror(line, line.qty);
+    saveCart(); renderCart(); toast('장바구니에 담겼습니다 (🛒에서 주문할 수 있어요)');
   }
   function renderCart() {
     var books = 0, ship = 0, count = 0;
@@ -252,17 +269,19 @@
   $('cartBg').addEventListener('click', function (e) { if (e.target === this) this.hidden = true; });
   $('cList').addEventListener('click', function (e) {          // 수량 조절/삭제
     var t;
-    if ((t = e.target.closest('[data-inc]'))) cart[+t.getAttribute('data-inc')].qty++;
-    else if ((t = e.target.closest('[data-dec]'))) { var l = cart[+t.getAttribute('data-dec')]; if (l.qty > 1) l.qty--; }
-    else if ((t = e.target.closest('[data-rm]'))) cart.splice(+t.getAttribute('data-rm'), 1);
+    var line;
+    if ((t = e.target.closest('[data-inc]'))) { line = cart[+t.getAttribute('data-inc')]; line.qty++; mirror(line, line.qty); }
+    else if ((t = e.target.closest('[data-dec]'))) { line = cart[+t.getAttribute('data-dec')]; if (line.qty > 1) { line.qty--; mirror(line, line.qty); } }
+    else if ((t = e.target.closest('[data-rm]'))) { line = cart.splice(+t.getAttribute('data-rm'), 1)[0]; mirror(line, 0); }
     else return;
     saveCart(); renderCart();
   });
-  $('cPay').addEventListener('click', function () { toast(cart.length ? '데모 사이트라 실제 결제는 되지 않아요' : '담긴 책이 없어요'); });
+  $('cPay').addEventListener('click', function () { if (cart.length) location.href = 'cart.html'; else toast('담긴 책이 없어요'); });   // 주문은 메인 장바구니에서
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (!$('detailBg').hidden) closeDetail(); $('cartBg').hidden = true; } });
 
   /* ---------- 초기화 ---------- */
   var cats = []; BOOKS.forEach(function (b) { if (cats.indexOf(b.cat) < 0) cats.push(b.cat); });
   $('fCat').innerHTML += cats.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
+  syncFromMain();
   renderList(); renderCart();
 })();
