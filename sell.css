@@ -20,3 +20,9 @@
 .sl-item button{border:0;background:none;color:var(--red);cursor:pointer;font:inherit;font-weight:700}
 .sl-empty{color:var(--brown);padding:24px 0}
 @media(max-width:820px){.sl-grid{grid-template-columns:1fr}.sl-side{position:static}}
+
+.sl-ex{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:-4px 0 14px}
+.sl-ex button{border:2px solid var(--ink);background:var(--gold);color:var(--ink);font:inherit;font-weight:700;font-size:14px;border-radius:10px;padding:7px 14px;cursor:pointer}
+.sl-ex small{color:var(--brown);font-size:13px}
+.sl-h{display:block;margin-top:4px;color:var(--brown);font-size:12.5px;font-weight:400}
+.sl-card input::placeholder{color:#a8977c;opacity:1}

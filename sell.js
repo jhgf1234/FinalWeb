@@ -34,6 +34,12 @@
     $('sBadges').innerHTML = '<span>등급 ' + esc(v.grade) + '</span><span>밑줄 ' + esc(v.under) + '</span><span>표지 ' + esc(v.wear) + '</span><span>변색 ' + esc(v.disc) + '</span>' + (v.oop ? '<span class="warn">절판</span>' : '');
     return e;
   }
+  /* 예시로 채우기: 시연/테스트용 값을 한 번에 입력 */
+  $('sFill').addEventListener('click', function () {
+    $('sTitle').value = '밤의 도서관'; $('sAuthor').value = '이서윤'; $('sList').value = 15000;
+    $('sCat').value = '소설'; $('sGrade').value = '상'; $('sUnder').value = '적음'; $('sWear').value = '약간'; $('sDisc').value = '없음';
+    $('sOop').checked = false; $('sErr').textContent = ''; calc();
+  });
   $('slForm').addEventListener('input', calc);
   $('slForm').addEventListener('change', calc);
   $('sPhoto').addEventListener('change', function () {            // 사진 미리보기 (파일은 저장하지 않음)

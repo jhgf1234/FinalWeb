@@ -46,10 +46,11 @@
     <!-- 1단계: 신청 폼. 입력이 바뀔 때마다 예상 매입가를 다시 계산(calc) -->
     <form id="slForm" class="sl-card" novalidate>
       <h3>① 책 정보와 상태</h3>
-      <label>책 제목<input id="sTitle" maxlength="40" placeholder="예) 밤의 도서관"></label>
-      <label>저자<input id="sAuthor" maxlength="20" placeholder="예) 이서윤"></label>
+      <div class="sl-ex"><button type="button" id="sFill">✍ 예시로 채우기</button><small>시연용 예시 값을 한 번에 넣어요</small></div>
+      <label>책 제목<input id="sTitle" maxlength="40" placeholder="예) 밤의 도서관"><small class="sl-h">40자 이내 · 책 표지의 제목 그대로</small></label>
+      <label>저자<input id="sAuthor" maxlength="20" placeholder="예) 이서윤"><small class="sl-h">20자 이내 · 지은이 이름</small></label>
       <div class="sl-two">
-        <label>정가(원)<input id="sList" type="number" min="1000" step="500" placeholder="예) 15000"></label>
+        <label>정가(원)<input id="sList" type="number" min="1000" step="500" placeholder="예) 15000"><small class="sl-h">숫자만 · 1,000원 이상 (책 뒷면 가격)</small></label>
         <label>장르<select id="sCat"><option>소설</option><option>에세이</option><option>인문</option><option>학습</option><option>시</option></select></label>
       </div>
       <div class="sl-two">
